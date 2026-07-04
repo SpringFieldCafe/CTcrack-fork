@@ -1,0 +1,23 @@
+# Config file
+lr: 0.0001
+epochs: 30
+number_classes: 1
+batch_size_tr: 2
+batch_size_va: 1
+saved_model: './checkpoints/weights_crack500.model'
+saved_model_final: './checkpoints/weights_crack500_final.model'
+path_to_tradata: './Crack500/train'
+path_to_valdata: './Crack500/val'
+path_to_testdata: './Crack500/test'
+patience: 4
+progress_p: 0.5
+pretrained: 1
+loss_filename: 'loss_log.txt'
+save_result: './results/'
+progress_refresh_seconds: 2
+progress_train_colour: green
+progress_val_colour: cyan
+progress_eval_colour: yellow
+audit_log_filename: audit_log.jsonl
+use_amp: 1
+use_cudnn_benchmark: 1

@@ -1,0 +1,92 @@
+@'
+# =========================
+# Python cache / compiled
+# =========================
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# =========================
+# Python env / build
+# =========================
+.venv/
+venv/
+env/
+data_mining/
+*.egg-info/
+build/
+dist/
+
+# =========================
+# IDE / OS
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# =========================
+# Datasets
+# 数据集不要放进 Git 仓库
+# =========================
+Crack500/
+DeepCrack/
+data/
+dataset/
+datasets/
+
+# =========================
+# Training outputs
+# =========================
+checkpoints/
+outputs/
+results/
+runs/
+logs/
+wandb/
+tensorboard/
+lightning_logs/
+
+# =========================
+# Logs
+# =========================
+*.log
+*_log.txt
+train_*_log.txt
+
+# =========================
+# Model weights / large artifacts
+# =========================
+*.pth
+*.pt
+*.ckpt
+*.model
+*.onnx
+*.engine
+*.weights
+*.pkl
+*.pickle
+*.npz
+*.npy
+
+# =========================
+# Archives / compressed files
+# =========================
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# =========================
+# Temporary files
+# =========================
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+'@ | Set-Content .gitignore -Encoding UTF8
