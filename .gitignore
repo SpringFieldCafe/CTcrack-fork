@@ -1,5 +1,4 @@
-@'
-# =========================
+﻿# =========================
 # Python cache / compiled
 # =========================
 __pycache__/
@@ -29,32 +28,12 @@ Thumbs.db
 
 # =========================
 # Datasets
-# 数据集不要放进 Git 仓库
 # =========================
 Crack500/
 DeepCrack/
 data/
 dataset/
 datasets/
-
-# =========================
-# Training outputs
-# =========================
-checkpoints/
-outputs/
-results/
-runs/
-logs/
-wandb/
-tensorboard/
-lightning_logs/
-
-# =========================
-# Logs
-# =========================
-*.log
-*_log.txt
-train_*_log.txt
 
 # =========================
 # Model weights / large artifacts
@@ -70,6 +49,46 @@ train_*_log.txt
 *.pickle
 *.npz
 *.npy
+
+# =========================
+# Checkpoints
+# Keep useful training/audit logs, ignore weights
+# =========================
+checkpoints/*
+!checkpoints/loss_log.txt
+!checkpoints/audit_log.jsonl
+
+# =========================
+# Report-friendly outputs
+# Keep generated curves, metrics and summaries
+# =========================
+outputs/*
+!outputs/training_curve_data.csv
+!outputs/figures/
+!outputs/figures/**
+!outputs/eval_metrics/
+!outputs/eval_metrics/**
+
+# =========================
+# Inference outputs
+# Ignore bulk prediction sample images, keep compact metrics file
+# =========================
+results/
+!results.prf
+
+# =========================
+# Generated report drafts
+# =========================
+!deliverables/
+!deliverables/*.docx
+
+# =========================
+# Logs
+# Keep key logs through checkpoints rules above
+# =========================
+*.log
+*_log.txt
+train_*_log.txt
 
 # =========================
 # Archives / compressed files
@@ -89,4 +108,7 @@ temp/
 *.tmp
 *.bak
 *.swp
-'@ | Set-Content .gitignore -Encoding UTF8
+
+# Re-include key checkpoint logs after generic log ignores
+!checkpoints/loss_log.txt
+!checkpoints/audit_log.jsonl

@@ -1,0 +1,9 @@
+Evaluation metrics summary
+Source type: detailed
+Best threshold by F1: 0.5400
+Best precision: 0.6772
+Best recall: 0.7806
+Best F1: 0.7252
+IoU at best F1 threshold: 0.5689
+ROC generated: yes
+IoU curve generated: yes

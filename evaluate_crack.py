@@ -1,6 +1,7 @@
 import time
 import argparse
 import codecs
+import csv
 from tqdm import tqdm
 from newloader import *
 from pathlib import Path
@@ -23,6 +24,7 @@ BAR_FORMAT = '{l_bar}{bar}| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, {rate_fm
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', type=str, default='./results.prf')
+parser.add_argument('--metrics_output', type=str, default='./outputs/eval_metrics/eval_threshold_metrics.csv')
 parser.add_argument('--thresh_step', type=float, default=0.01)
 args = parser.parse_args()
 
@@ -39,35 +41,55 @@ def cal_prf_metrics(pred_list, gt_list, thresh_step=0.01):
             # calculate each image
             statistics.append(get_statistics(pred_img, gt_img))
         
-        # get tp, fp, fn
+        # get tp, fp, tn, fn
         tp = np.sum([v[0] for v in statistics])
         fp = np.sum([v[1] for v in statistics])
-        fn = np.sum([v[2] for v in statistics])
+        tn = np.sum([v[2] for v in statistics])
+        fn = np.sum([v[3] for v in statistics])
 
         # calculate precision
         p_acc = 1.0 if tp==0 and fp==0 else tp/(tp+fp)
         # calculate recall
-        r_acc = tp/(tp+fn)
-        # calculate f-score
-        final_accuracy_all.append([thresh, p_acc, r_acc, 2*p_acc*r_acc/(p_acc+r_acc)])
+        r_acc = 0.0 if tp==0 and fn==0 else tp/(tp+fn)
+        # calculate false positive rate
+        fpr = 0.0 if fp==0 and tn==0 else fp/(fp+tn)
+        # calculate f-score and IoU
+        f1 = 0.0 if p_acc==0 and r_acc==0 else 2*p_acc*r_acc/(p_acc+r_acc)
+        iou = 0.0 if tp==0 and fp==0 and fn==0 else tp/(tp+fp+fn)
+        final_accuracy_all.append([thresh, p_acc, r_acc, f1, tp, fp, tn, fn, fpr, r_acc, iou])
     return final_accuracy_all
 
 
 def get_statistics(pred, gt):
     """
-    return tp, fp, fn
+    return tp, fp, tn, fn
     """
     tp = np.sum((pred==1)&(gt==1))
     fp = np.sum((pred==1)&(gt==0))
+    tn = np.sum((pred==0)&(gt==0))
     fn = np.sum((pred==0)&(gt==1))
-    return [tp, fp, fn]
+    return [tp, fp, tn, fn]
 
 
 def save_results(input_list, output_path):
     with codecs.open(output_path, 'w', encoding='utf-8') as fout:
         for ll in input_list:
-            line = '\t'.join(['%.4f'%v for v in ll])+'\n'
+            line = '\t'.join(['%.4f'%v for v in ll[:4]])+'\n'
             fout.write(line)
+
+
+def save_detailed_results(input_list, output_path):
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = [
+        'threshold', 'precision', 'recall', 'f1',
+        'tp', 'fp', 'tn', 'fn', 'fpr', 'tpr', 'iou'
+    ]
+    with output_path.open('w', newline='', encoding='utf-8') as fout:
+        writer = csv.writer(fout)
+        writer.writerow(fieldnames)
+        for row in input_list:
+            writer.writerow(row)
 
 
 def save_sample(img_path, msk, msk_pred, name=''):
@@ -198,6 +220,7 @@ with torch.no_grad():
 final_results = []
 final_results = cal_prf_metrics(pred_list, gt_list, args.thresh_step)
 save_results(final_results, args.output)
+save_detailed_results(final_results, args.metrics_output)
 write_audit_event(
     script=SCRIPT_NAME,
     phase='eval',
@@ -207,4 +230,10 @@ write_audit_event(
     percent=100,
     elapsed_sec=times,
     eta_sec=0,
+    extra={
+        'output': args.output,
+        'metrics_output': args.metrics_output,
+        'num_thresholds': len(final_results),
+    },
 )
+

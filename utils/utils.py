@@ -36,7 +36,7 @@ def estimate_eta_seconds(elapsed_sec, step, total_steps):
 
 def write_audit_event(script, phase, event, epoch=None, step=None, total_steps=None,
                       percent=None, loss=None, val_loss=None, lr=None,
-                      elapsed_sec=None, eta_sec=None):
+                      elapsed_sec=None, eta_sec=None, extra=None):
     record = {
         'time': datetime.now().isoformat(timespec='seconds'),
         'script': script,
@@ -52,6 +52,8 @@ def write_audit_event(script, phase, event, epoch=None, step=None, total_steps=N
         'eta_sec': round(float(eta_sec), 2) if eta_sec is not None else None,
         'event': event,
     }
+    if extra:
+        record.update(extra)
     with open(get_audit_log_path(), 'a', encoding='utf-8') as log_file:
         log_file.write(json.dumps(record, ensure_ascii=False) + '\n')
         log_file.flush()
@@ -214,3 +216,4 @@ class DiceBCELoss(nn.Module):
         Dice_BCE = BCE + dice_loss
         
         return Dice_BCE
+

@@ -1,0 +1,131 @@
+================ Training loss (Fri Jul  3 11:00:16 2026) ================
+flops:38.9 GMac, params:22.88 M
+================ Training loss (Fri Jul  3 13:14:39 2026) ================
+flops:38.9 GMac, params:22.88 M
+================ Training loss (Fri Jul  3 15:17:44 2026) ================
+flops:38.9 GMac, params:22.88 M
+================ Training loss (Fri Jul  3 15:31:21 2026) ================
+flops:38.9 GMac, params:22.88 M
+use_amp:True, cudnn_benchmark:True
+================ Training loss (Fri Jul  3 15:34:26 2026) ================
+flops:38.9 GMac, params:22.88 M
+use_amp:True, cudnn_benchmark:True
+(epoch: 1, iters: 948) mean_loss: 0.813649 lr: 0.000100
+val_mode:validation on epoch>> 1, mean tloss>> 0.689278 
+New best loss, saving...,best_val_loss=0.689278
+(epoch: 2, iters: 948) mean_loss: 0.614649 lr: 0.000100
+val_mode:validation on epoch>> 2, mean tloss>> 0.456618 
+New best loss, saving...,best_val_loss=0.456618
+(epoch: 3, iters: 948) mean_loss: 0.538449 lr: 0.000100
+val_mode:validation on epoch>> 3, mean tloss>> 0.395458 
+New best loss, saving...,best_val_loss=0.395458
+(epoch: 4, iters: 948) mean_loss: 0.514961 lr: 0.000100
+val_mode:validation on epoch>> 4, mean tloss>> 0.352828 
+New best loss, saving...,best_val_loss=0.352828
+(epoch: 5, iters: 948) mean_loss: 0.489425 lr: 0.000100
+val_mode:validation on epoch>> 5, mean tloss>> 0.425368 
+(epoch: 6, iters: 948) mean_loss: 0.492589 lr: 0.000100
+val_mode:validation on epoch>> 6, mean tloss>> 0.343966 
+New best loss, saving...,best_val_loss=0.343966
+(epoch: 7, iters: 948) mean_loss: 0.475252 lr: 0.000100
+val_mode:validation on epoch>> 7, mean tloss>> 0.354175 
+(epoch: 8, iters: 948) mean_loss: 0.473414 lr: 0.000100
+val_mode:validation on epoch>> 8, mean tloss>> 0.345005 
+(epoch: 9, iters: 948) mean_loss: 0.466373 lr: 0.000100
+val_mode:validation on epoch>> 9, mean tloss>> 0.356583 
+================ Training loss (Fri Jul  3 23:07:39 2026) ================
+flops:38.9 GMac, params:22.88 M
+use_amp:True, cudnn_benchmark:True
+(epoch: 1, iters: 948) mean_loss: 0.480931 lr: 0.000100
+val_mode:validation on epoch>> 1, mean tloss>> 0.341427 
+New best loss, saving...,best_val_loss=0.341427
+(epoch: 2, iters: 948) mean_loss: 0.466969 lr: 0.000100
+val_mode:validation on epoch>> 2, mean tloss>> 0.337927 
+New best loss, saving...,best_val_loss=0.337927
+(epoch: 3, iters: 948) mean_loss: 0.462330 lr: 0.000100
+val_mode:validation on epoch>> 3, mean tloss>> 0.337954 
+(epoch: 4, iters: 948) mean_loss: 0.470291 lr: 0.000100
+val_mode:validation on epoch>> 4, mean tloss>> 0.336565 
+New best loss, saving...,best_val_loss=0.336565
+(epoch: 5, iters: 948) mean_loss: 0.454209 lr: 0.000100
+val_mode:validation on epoch>> 5, mean tloss>> 0.337926 
+(epoch: 6, iters: 948) mean_loss: 0.458369 lr: 0.000100
+val_mode:validation on epoch>> 6, mean tloss>> 0.338176 
+(epoch: 7, iters: 948) mean_loss: 0.454313 lr: 0.000100
+val_mode:validation on epoch>> 7, mean tloss>> 0.324005 
+New best loss, saving...,best_val_loss=0.324005
+(epoch: 8, iters: 948) mean_loss: 0.457577 lr: 0.000100
+val_mode:validation on epoch>> 8, mean tloss>> 0.331707 
+(epoch: 9, iters: 948) mean_loss: 0.452451 lr: 0.000100
+val_mode:validation on epoch>> 9, mean tloss>> 0.338274 
+(epoch: 10, iters: 948) mean_loss: 0.444273 lr: 0.000100
+val_mode:validation on epoch>> 10, mean tloss>> 0.313358 
+New best loss, saving...,best_val_loss=0.313358
+(epoch: 11, iters: 948) mean_loss: 0.450336 lr: 0.000100
+val_mode:validation on epoch>> 11, mean tloss>> 0.321860 
+(epoch: 12, iters: 948) mean_loss: 0.448772 lr: 0.000100
+val_mode:validation on epoch>> 12, mean tloss>> 0.326761 
+(epoch: 13, iters: 948) mean_loss: 0.443877 lr: 0.000100
+val_mode:validation on epoch>> 13, mean tloss>> 0.319408 
+(epoch: 14, iters: 948) mean_loss: 0.443324 lr: 0.000100
+val_mode:validation on epoch>> 14, mean tloss>> 0.308843 
+New best loss, saving...,best_val_loss=0.308843
+(epoch: 15, iters: 948) mean_loss: 0.437793 lr: 0.000100
+val_mode:validation on epoch>> 15, mean tloss>> 0.320339 
+(epoch: 16, iters: 948) mean_loss: 0.442577 lr: 0.000100
+val_mode:validation on epoch>> 16, mean tloss>> 0.327961 
+(epoch: 17, iters: 948) mean_loss: 0.451119 lr: 0.000100
+val_mode:validation on epoch>> 17, mean tloss>> 0.363771 
+(epoch: 18, iters: 948) mean_loss: 0.449173 lr: 0.000100
+val_mode:validation on epoch>> 18, mean tloss>> 0.316860 
+================ Training loss (Sat Jul  4 09:03:31 2026) ================
+flops:38.9 GMac, params:22.88 M
+use_amp:True, cudnn_benchmark:True
+(epoch: 1, iters: 948) mean_loss: 0.448402 lr: 0.000100
+val_mode:validation on epoch>> 1, mean tloss>> 0.335355 
+(epoch: 2, iters: 948) mean_loss: 0.439692 lr: 0.000100
+val_mode:validation on epoch>> 2, mean tloss>> 0.315567 
+(epoch: 3, iters: 948) mean_loss: 0.436146 lr: 0.000100
+val_mode:validation on epoch>> 3, mean tloss>> 0.325157 
+(epoch: 4, iters: 948) mean_loss: 0.447196 lr: 0.000100
+val_mode:validation on epoch>> 4, mean tloss>> 0.315243 
+(epoch: 5, iters: 948) mean_loss: 0.433702 lr: 0.000100
+val_mode:validation on epoch>> 5, mean tloss>> 0.330107 
+(epoch: 6, iters: 948) mean_loss: 0.437744 lr: 0.000100
+val_mode:validation on epoch>> 6, mean tloss>> 0.317218 
+(epoch: 7, iters: 948) mean_loss: 0.437319 lr: 0.000100
+val_mode:validation on epoch>> 7, mean tloss>> 0.315267 
+(epoch: 8, iters: 948) mean_loss: 0.442133 lr: 0.000100
+val_mode:validation on epoch>> 8, mean tloss>> 0.325339 
+(epoch: 9, iters: 948) mean_loss: 0.438949 lr: 0.000100
+val_mode:validation on epoch>> 9, mean tloss>> 0.329647 
+(epoch: 10, iters: 948) mean_loss: 0.427187 lr: 0.000050
+val_mode:validation on epoch>> 10, mean tloss>> 0.306885 
+New best loss, saving...,best_val_loss=0.306885
+(epoch: 11, iters: 948) mean_loss: 0.429049 lr: 0.000050
+val_mode:validation on epoch>> 11, mean tloss>> 0.315323 
+(epoch: 12, iters: 948) mean_loss: 0.430730 lr: 0.000050
+val_mode:validation on epoch>> 12, mean tloss>> 0.312013 
+(epoch: 13, iters: 948) mean_loss: 0.424355 lr: 0.000050
+val_mode:validation on epoch>> 13, mean tloss>> 0.316450 
+(epoch: 14, iters: 948) mean_loss: 0.418751 lr: 0.000050
+val_mode:validation on epoch>> 14, mean tloss>> 0.309267 
+(epoch: 15, iters: 948) mean_loss: 0.418637 lr: 0.000050
+val_mode:validation on epoch>> 15, mean tloss>> 0.307875 
+(epoch: 16, iters: 948) mean_loss: 0.421944 lr: 0.000025
+val_mode:validation on epoch>> 16, mean tloss>> 0.315989 
+(epoch: 17, iters: 948) mean_loss: 0.430399 lr: 0.000025
+val_mode:validation on epoch>> 17, mean tloss>> 0.308425 
+(epoch: 18, iters: 948) mean_loss: 0.425977 lr: 0.000025
+val_mode:validation on epoch>> 18, mean tloss>> 0.301910 
+New best loss, saving...,best_val_loss=0.301910
+(epoch: 19, iters: 948) mean_loss: 0.421878 lr: 0.000025
+val_mode:validation on epoch>> 19, mean tloss>> 0.312502 
+(epoch: 20, iters: 948) mean_loss: 0.419208 lr: 0.000025
+val_mode:validation on epoch>> 20, mean tloss>> 0.332591 
+(epoch: 21, iters: 948) mean_loss: 0.418300 lr: 0.000025
+val_mode:validation on epoch>> 21, mean tloss>> 0.312943 
+(epoch: 22, iters: 948) mean_loss: 0.431111 lr: 0.000025
+val_mode:validation on epoch>> 22, mean tloss>> 0.305424 
+(epoch: 23, iters: 948) mean_loss: 0.417833 lr: 0.000025
+val_mode:validation on epoch>> 23, mean tloss>> 0.308799 
